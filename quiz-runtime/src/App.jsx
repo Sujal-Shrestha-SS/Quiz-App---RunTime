@@ -1,13 +1,26 @@
 import React from 'react'
 import Sidebar from './components/Sidebar'
 import './App.css'
+import styled from 'styled-components'
+import QuizBlock from './components/QuizBlock'
 
 const App = () => {
   return (
-    <div>
+    <Container>
+
       <Sidebar />
-    </div>
+      <QuizBlock />
+
+    </Container>
   )
 }
 
 export default App
+
+const Container = styled.div`
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+  
+
+`
