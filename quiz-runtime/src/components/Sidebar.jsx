@@ -5,7 +5,13 @@ const Sidebar = () => {
   return (
     <Container>
         <SideMenu>
+            
+        Hello
 
+        <QuizTopics>HTML</QuizTopics>
+        <QuizTopics>CSS</QuizTopics>
+        <QuizTopics>JS</QuizTopics>
+        <QuizTopics>React</QuizTopics>
 
         </SideMenu>
 
@@ -15,7 +21,17 @@ const Sidebar = () => {
 
 export default Sidebar
 
-const SideMenu = styled.nav`
-    
+const Container = styled.div`
 
+`
+
+const SideMenu = styled.nav`
+    background-color: red;
+    width: 20%;
+    height: 100vh;
+
+`
+
+const QuizTopics = styled.button`
+    
 `
