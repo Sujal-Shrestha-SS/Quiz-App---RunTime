@@ -3,7 +3,7 @@ import styled from 'styled-components'
 
 const Sidebar = () => {
   return (
-    <Container>
+    
         <SideMenu>
             
         Hello
@@ -20,25 +20,24 @@ const Sidebar = () => {
 
         </SideMenu>
 
-    </Container>
+    
   )
 }
 
 export default Sidebar
 
-const Container = styled.div`
 
-`
 
 const SideMenu = styled.nav`
   background-color: red;
   width: 20%;
-  height: 100vh;
+  height: calc(100vh - 40px);
 
   display: flex;
   flex-direction: column;
   padding: 20px;
   gap: 12px;
+  overflow: hidden;
 `
 
 
