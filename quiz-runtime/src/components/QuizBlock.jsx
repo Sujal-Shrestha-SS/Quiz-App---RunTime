@@ -4,19 +4,31 @@ import styled from 'styled-components'
 const QuizBlock = () => {
   return (
     <QuizArea>
-      <QuestionBlock>
-        Who won the Club World Cup?
-      </QuestionBlock>
 
-      <OptionsRow>
-        <OptionsBlock>Chelsea</OptionsBlock>
-        <OptionsBlock>PSG</OptionsBlock>
-      </OptionsRow>
+      
 
-      <OptionsRow>
-        <OptionsBlock>Fluminense</OptionsBlock>
-        <OptionsBlock>Palmeiras</OptionsBlock>
-      </OptionsRow>
+
+      <QuizContent>
+
+         <Timer>30</Timer>
+
+          <QuestionBlock>
+            Who won the Club World Cup?
+          </QuestionBlock>
+
+          <OptionsRow>
+            <OptionsBlock>Chelsea</OptionsBlock>
+            <OptionsBlock>PSG</OptionsBlock>
+          </OptionsRow>
+
+          <OptionsRow>
+            <OptionsBlock>Fluminense</OptionsBlock>
+            <OptionsBlock>Palmeiras</OptionsBlock>
+          </OptionsRow>
+
+      </QuizContent>
+
+     
     </QuizArea>
   )
 }
@@ -41,6 +53,29 @@ const QuizArea = styled.div`
   
   
 
+`
+const QuizContent = styled.div`
+  
+
+
+
+`
+const Timer = styled.div`
+  width: 48px;
+  height: 48px;
+
+  border-radius: 50%;
+  background-color: #ef4444;   /* red = urgency */
+
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 `
 
 
@@ -92,3 +127,4 @@ const OptionsBlock = styled.div`
     border-color: #3b82f6;
   }
 `
+
