@@ -1,6 +1,7 @@
 import React from 'react'
 import styled from 'styled-components'
 import LogoHeader from './LogoHeader'
+import Options from './Options'
 
 const QuizBlock = () => {
   return (
@@ -17,15 +18,7 @@ const QuizBlock = () => {
             Who won the Club World Cup?
           </QuestionBlock>
 
-          <OptionsRow>
-            <OptionsBlock>Chelsea</OptionsBlock>
-            <OptionsBlock>PSG</OptionsBlock>
-          </OptionsRow>
-
-          <OptionsRow>
-            <OptionsBlock>Fluminense</OptionsBlock>
-            <OptionsBlock>Palmeiras</OptionsBlock>
-          </OptionsRow>
+          <Options />
 
       </QuizContent>
 
@@ -111,30 +104,4 @@ const QuestionBlock = styled.div`
 `
 
 
-
-const OptionsRow = styled.div`
-  width: 700px;            /* SAME as question */
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 16px;
-`
-
-
-const OptionsBlock = styled.div`
-  width: 45%;              /* shorter than question */
-  padding: 14px 16px;
-
-  border: 2px solid #e5e7eb;
-  border-radius: 8px;
-
-  text-align: center;
-  cursor: pointer;
-
-  transition: all 0.2s ease;
-
-  &:hover {
-    background-color: #f1f5f9;
-    border-color: #3b82f6;
-  }
-`
 
