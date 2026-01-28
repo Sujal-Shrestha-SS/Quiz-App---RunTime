@@ -71,14 +71,14 @@ const QuizContent = styled.div`
 
 `
 const Timer = styled.div`
-  width: 48px;
-  height: 48px;
-
+  width: 88px;
+  height: 88px;
+  margin: 20px;
   border-radius: 50%;
   background-color: #ef4444;   /* red = urgency */
 
   color: #ffffff;
-  font-size: 18px;
+  font-size: 40px;
   font-weight: 600;
 
   display: flex;
