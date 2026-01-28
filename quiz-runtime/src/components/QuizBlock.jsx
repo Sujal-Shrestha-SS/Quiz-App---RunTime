@@ -38,15 +38,33 @@ const QuizArea = styled.div`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  
+  
+
 `
+
 
 
 const QuestionBlock = styled.div`
-  width: 700px;            /* 🔥 reference width */
+  max-width: 1000px;  
+  width: 100%;               /* reference width */
+  padding: 24px 32px;
+  
   font-size: 22px;
   font-weight: 600;
-  margin-bottom: 24px;
+  line-height: 1.4;
+  margin-bottom: 20px;
+  background-color: #e0f2fe;    /* softer than aqua */
+  color: #0f172a;
+
+  text-align: center;
+
+  border-radius: 12px;
+  border: 2px solid #bae6fd;
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
 `
+
 
 
 const OptionsRow = styled.div`
