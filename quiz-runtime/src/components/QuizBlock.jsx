@@ -39,7 +39,8 @@ export default QuizBlock
 
 const QuizArea = styled.div`
   flex: 1;
-  margin-left: 20px;
+  
+  margin: 20px;
   padding: 20px;
 
   background-color: #ffffff;
