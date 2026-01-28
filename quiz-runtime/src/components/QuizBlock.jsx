@@ -41,9 +41,9 @@ const QuizArea = styled.div`
   flex: 1;
   
   margin: 20px;
-  padding: 20px;
+  /* padding: 20px; */
 
-  background-color: #ffffff;
+  background-color: #cb4b4b;
   border-radius: 12px;
 
   overflow: hidden;
@@ -51,13 +51,21 @@ const QuizArea = styled.div`
 
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   
   
 
 `
 const QuizContent = styled.div`
-  
+  display: flex;
+  flex-direction: column;
+  /* justify-content: center; */
+  align-items: center;
+  background-color: black;
+  max-width: 1100px;
+  width: 100%;
+  height: 100%;
+  margin: 20px;
 
 
 
@@ -83,7 +91,7 @@ const Timer = styled.div`
 
 
 const QuestionBlock = styled.div`
-  max-width: 1000px;  
+  max-width: 800px;  
   width: 100%;               /* reference width */
   padding: 24px 32px;
   
