@@ -1,11 +1,12 @@
 import React from 'react'
 import styled from 'styled-components'
+import LogoHeader from './LogoHeader'
 
 const QuizBlock = () => {
   return (
     <QuizArea>
 
-      
+      <LogoHeader />
 
 
       <QuizContent>
