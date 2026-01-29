@@ -1,0 +1,66 @@
+import React from 'react'
+import htmlQuestions from '../data/htmlQuestions'
+import styled from 'styled-components'
+
+const NavigateQuiz = ({handlePrev, handleNext, currentIndex}) => {
+  return (
+    <NavQuiz>
+    
+                
+    
+                <NavBtns onClick={handlePrev} 
+                  disabled={currentIndex === 0}>
+                    Prev
+                </NavBtns>
+    
+                <NavBtns onClick={handleNext} 
+                  disabled={currentIndex === htmlQuestions.length - 1}>
+                    Next
+                </NavBtns>
+    
+    </NavQuiz>
+  )
+}
+
+export default NavigateQuiz
+
+
+
+const NavQuiz = styled.div`
+  
+  background-color: orange;
+  max-width: 860px;
+  width: 100%;
+  /* padding: 24px 32px; */
+  display: flex;
+  justify-content: space-between;
+
+`
+
+const NavBtns = styled.button`
+  /* margin-top: 32px; */
+  
+
+  padding: 14px 28px;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  background-color: #3b82f6;   /* primary blue */
+  color: #ffffff;
+
+  border: none;
+  
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: #2563eb;
+    transform: translateY(-1px);
+  }
+
+  
+
+`
