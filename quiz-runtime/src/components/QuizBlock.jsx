@@ -8,7 +8,7 @@ import NavigateQuiz from './NavigateQuiz'
 const QuizBlock = () => {
 
   const [currentIndex, setCurrentIndex] = useState(0);
-
+  const [selectedOption, setSelectedOption] = useState(null);
   const currentQuestion = htmlQuestions[currentIndex];
 
   const handlePrev = () => {
@@ -37,7 +37,12 @@ const QuizBlock = () => {
             {currentQuestion.id}. {currentQuestion.question}
           </QuestionBlock>
 
-          <Options options={currentQuestion.options}/>
+          <Options 
+            options={currentQuestion.options}
+            correctAns = {currentQuestion.answer}
+            selectedOption={selectedOption}
+            setSelectedOption={setSelectedOption}
+          />
 
           <NavigateQuiz handlePrev={handlePrev} handleNext={handleNext} currentIndex={currentIndex} />
 
