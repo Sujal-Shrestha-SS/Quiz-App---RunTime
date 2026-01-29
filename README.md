@@ -111,3 +111,12 @@ borderColor is just a value prop, not an event handler.
 We want the result immediately — React needs a color string now, not a function to call later.
 
 getBorderColor(option) returns '#22c55e' or '#ef4444' → this is the actual value that styled-components uses.
+
+
+# handleClick(option)
+
+setSelectedOption(option) only runs if selectedOption is falsy (null or undefined).
+
+The if check is there to block further selection.
+
+First click works, all subsequent clicks do nothing.
