@@ -120,3 +120,65 @@ setSelectedOption(option) only runs if selectedOption is falsy (null or undefine
 The if check is there to block further selection.
 
 First click works, all subsequent clicks do nothing.
+
+
+# props in styled components
+
+Example:
+const Box = styled.div`
+  border: 2px solid ${props => props.borderColor};
+`;
+
+<Box borderColor="red" />
+
+Here’s what happens under the hood:
+
+Styled-components creates a CSS rule.
+
+It calls the function with:
+
+props = {
+  borderColor: "red",
+  // other props may be here too
+}
+
+The function returns "red" → becomes:
+
+border: 2px solid red;
+
+2️⃣ How styled-components parses ${...}
+
+Anything inside ${...} is actual JavaScript that runs during render.
+
+Styled-components passes the props object to a function if you give it one:
+
+border: 2px solid ${props => props.borderColor};
+
+This is a function that receives props and returns the value you want in CSS.
+
+Styled-components will call this function internally and inject the returned value into the final CSS.
+
+3️⃣ Why ${props.borderColor} doesn’t work
+
+In that case, props is not defined in the current scope.
+
+Styled-components doesn’t automatically know what props is outside a function.
+
+Result: ReferenceError: props is not defined
+
+✅ The arrow function is what gives you access to the component props inside styled-components.
+
+2️⃣ What props is
+
+props is not the function.
+
+props is the parameter of the function — it represents the props object passed to the styled component.
+
+When styled-components calls your arrow function:
+props => props.borderColor
+
+It passes in:
+
+props = { borderColor: "#22c55e", ... }
+
+The function returns "#22c55e" → gets inserted as the CSS value.
