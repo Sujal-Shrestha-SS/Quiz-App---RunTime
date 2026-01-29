@@ -1,17 +1,33 @@
 import React from 'react'
 import styled from 'styled-components'
 
-const Options = () => {
+const Options = ({options}) => {
   return (
      <>
         <OptionsRow>
-            <OptionsBlock>Chelsea</OptionsBlock>
-            <OptionsBlock>PSG</OptionsBlock>
+            {/* <OptionsBlock>Chelsea</OptionsBlock>
+            <OptionsBlock>PSG</OptionsBlock> */}
+
+            {options.slice(0,2).map(option => (
+              <OptionsBlock key={option}>
+
+                {option}
+              </OptionsBlock>
+
+
+            ))}
         </OptionsRow>
 
         <OptionsRow>
-                <OptionsBlock>Fluminense</OptionsBlock>
-                <OptionsBlock>Palmeiras</OptionsBlock>
+                {/* <OptionsBlock>Fluminense</OptionsBlock>
+                <OptionsBlock>Palmeiras</OptionsBlock> */}
+
+                {options.slice(2,4).map(option => (
+
+                  <OptionsBlock key = {option}>
+                    {option}
+                  </OptionsBlock>
+                ))}
         </OptionsRow>
      
      </>
