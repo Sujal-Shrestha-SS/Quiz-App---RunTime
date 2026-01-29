@@ -10,6 +10,12 @@ const QuizBlock = () => {
 
   const currentQuestion = htmlQuestions[currentIndex];
 
+  const handleNext = () => {
+    if(currentIndex < htmlQuestions.length - 1){
+      setCurrentIndex(prev => prev + 1);
+    }
+  }
+
   return (
     <QuizArea>
 
@@ -29,7 +35,11 @@ const QuizBlock = () => {
           <NavQuiz>
 
             <NavBtns>Prev</NavBtns>
-            <NavBtns>Next</NavBtns>
+
+            <NavBtns onClick={handleNext} 
+              disabled={currentIndex === htmlQuestions.length - 1}>
+                Next
+            </NavBtns>
 
           </NavQuiz>
 
