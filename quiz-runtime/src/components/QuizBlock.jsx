@@ -1,9 +1,15 @@
-import React from 'react'
+import React , {useState} from 'react'
 import styled from 'styled-components'
 import LogoHeader from './LogoHeader'
+import htmlQuestions from '../data/htmlQuestions'
 import Options from './Options'
 
 const QuizBlock = () => {
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const currentQuestion = htmlQuestions[currentIndex];
+
   return (
     <QuizArea>
 
@@ -15,10 +21,10 @@ const QuizBlock = () => {
          <Timer>30</Timer>
 
           <QuestionBlock>
-            Who won the Club World Cup?
+            {currentQuestion.id}. {currentQuestion.question}
           </QuestionBlock>
 
-          <Options />
+          <Options options={currentQuestion.options}/>
 
           <NavQuiz>
 
