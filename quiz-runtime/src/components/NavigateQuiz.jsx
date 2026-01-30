@@ -1,8 +1,7 @@
 import React from 'react'
-import htmlQuestions from '../data/htmlQuestions'
 import styled from 'styled-components'
 
-const NavigateQuiz = ({handlePrev, handleNext, currentIndex}) => {
+const NavigateQuiz = ({handlePrev, handleNext, currentIndex, questions}) => {
   return (
     <NavQuiz>
     
@@ -14,7 +13,7 @@ const NavigateQuiz = ({handlePrev, handleNext, currentIndex}) => {
                 </NavBtns>
     
                 <NavBtns onClick={handleNext} 
-                  disabled={currentIndex === htmlQuestions.length - 1}>
+                  disabled={currentIndex === questions.length - 1}>
                     Next
                 </NavBtns>
     

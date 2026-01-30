@@ -1,7 +1,6 @@
 import React , {useState} from 'react'
 import styled from 'styled-components'
 import LogoHeader from './LogoHeader'
-import htmlQuestions from '../data/questions'
 import Options from './Options'
 import NavigateQuiz from './NavigateQuiz'
 import questionsByTopic from '../data/questions'
@@ -21,7 +20,7 @@ const QuizBlock = ({ activeTopic }) => {
   }
 
   const handleNext = () => {
-    if(currentIndex < htmlQuestions.length - 1){
+    if(currentIndex < questions.length - 1){
       setCurrentIndex(prev => prev + 1);
     }
   }
@@ -47,7 +46,7 @@ const QuizBlock = ({ activeTopic }) => {
             setSelectedOption={setSelectedOption}
           />
 
-          <NavigateQuiz handlePrev={handlePrev} handleNext={handleNext} currentIndex={currentIndex} />
+          <NavigateQuiz handlePrev={handlePrev} handleNext={handleNext} currentIndex={currentIndex} questions={questions} />
 
 
 
