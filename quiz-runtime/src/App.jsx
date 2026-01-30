@@ -1,15 +1,16 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Sidebar from './components/Sidebar'
 import './App.css'
 import styled from 'styled-components'
 import QuizBlock from './components/QuizBlock'
 
 const App = () => {
+  const [activeTopic, setActiveTopic] = useState('HTML')
   return (
     <Container>
 
-      <Sidebar />
-      <QuizBlock />
+      <Sidebar activeTopic={activeTopic} setActiveTopic={setActiveTopic} />
+      <QuizBlock activeTopic={activeTopic} />
 
     </Container>
   )
