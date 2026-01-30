@@ -1,15 +1,18 @@
 import React , {useState} from 'react'
 import styled from 'styled-components'
 import LogoHeader from './LogoHeader'
-import htmlQuestions from '../data/htmlQuestions'
+import htmlQuestions from '../data/questions'
 import Options from './Options'
 import NavigateQuiz from './NavigateQuiz'
+import questionsByTopic from '../data/questions'
 
-const QuizBlock = () => {
+const QuizBlock = ({ activeTopic }) => {
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState(null);
-  const currentQuestion = htmlQuestions[currentIndex];
+
+  const questions = questionsByTopic[activeTopic];
+  const currentQuestion = questions[currentIndex];
 
   const handlePrev = () => {
     if(currentIndex > 0){
