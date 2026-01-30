@@ -1,7 +1,7 @@
 import React from 'react'
 import styled from 'styled-components'
 
-const Sidebar = () => {
+const Sidebar = ({activeTopic, setActiveTopic}) => {
   return (
     
         <SideMenu>
@@ -10,13 +10,39 @@ const Sidebar = () => {
 
         <HomeBtn>Home</HomeBtn>
 
-        <QuizTopics>HTML</QuizTopics>
+        <QuizTopics
+          onClick={() => setActiveTopic('HTML')}
+          active={activeTopic === 'HTML'}
+        >
+          HTML
+        </QuizTopics>
+
         <Divider />
-        <QuizTopics>CSS</QuizTopics>
+        <QuizTopics
+          onClick={() => setActiveTopic('CSS')}
+          active={activeTopic === 'CSS'}
+        >
+          CSS
+        </QuizTopics>
+
         <Divider />
-        <QuizTopics>JS</QuizTopics>
+        <QuizTopics
+          onClick={() => setActiveTopic('JS')}
+          active={activeTopic === 'JS'}
+        >
+          JS
+        </QuizTopics>
+
         <Divider />
-        <QuizTopics>React</QuizTopics>
+        <QuizTopics
+          onClick={() => setActiveTopic('React')}
+          active={activeTopic === 'React'}
+        >
+          React
+        </QuizTopics>
+
+        <Divider />
+        
 
         </SideMenu>
 
