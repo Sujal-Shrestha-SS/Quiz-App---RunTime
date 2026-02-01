@@ -1,4 +1,4 @@
-import React , {useState} from 'react'
+import React , { useState} from 'react'
 import styled from 'styled-components'
 import LogoHeader from './LogoHeader'
 import Options from './Options'
@@ -13,17 +13,18 @@ const QuizBlock = ({ activeTopic }) => {
   const questions = questionsByTopic[activeTopic];
   const currentQuestion = questions[currentIndex];
 
- 
 
   const handlePrev = () => {
     if(currentIndex > 0){
       setCurrentIndex(prev => prev - 1);
+      
     }
   }
 
   const handleNext = () => {
     if(currentIndex < questions.length - 1){
       setCurrentIndex(prev => prev + 1);
+      setSelectedOption(null);
     }
   }
 
