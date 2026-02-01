@@ -8,13 +8,13 @@ const Options = ({options, correctAns, selectedOption, setSelectedOption}) => {
     setSelectedOption(option);
   };
 
-  const getBorderColor = (option) => {
-    if(!selectedOption) return '#ebe5e5';
+  const getBackgroundColor = (option) => {
+    if(!selectedOption) return 'white';
 
     if(option === correctAns) return '#22c55e';
     if(option === selectedOption) return '#ef4444';
 
-    return '#e5e7eb'
+    return 'white'
   }
   return (
      <>
@@ -25,7 +25,7 @@ const Options = ({options, correctAns, selectedOption, setSelectedOption}) => {
             {options.slice(0,2).map(option => (
               <OptionsBlock key={option}
                 onClick={() => handleClick(option)}
-                borderColor={getBorderColor(option)}
+                bgColor={getBackgroundColor(option)}
                 disabled={!!selectedOption}
                 >
 
@@ -44,7 +44,7 @@ const Options = ({options, correctAns, selectedOption, setSelectedOption}) => {
 
                   <OptionsBlock key = {option}
                       onClick={() => handleClick(option)}
-                    borderColor={getBorderColor(option)}
+                    bgColor={getBackgroundColor(option)}
                     disabled={!!selectedOption}
                   >
                     {option}
@@ -71,24 +71,21 @@ const OptionsRow = styled.div`
 
 
 const OptionsBlock = styled.div`
-  width: 35%;              /* shorter than question */
+  width: 35%;
   padding: 14px 16px;
 
-  border: 2px solid ${props => props.borderColor};
-  background-color: white;
+  border: 2px solid #e5e7eb;
+  background-color: ${props => props.bgColor};
   border-radius: 8px;
 
   text-align: center;
-  /* cursor: pointer; */
   cursor: ${props => (props.disabled ? 'not-allowed' : 'pointer')};
 
   transition: all 0.2s ease;
 
   &:hover {
-    /* background-color: #f1f5f9; */
     background-color: ${props =>
-      props.disabled ? 'white' : '#f1f5f9'};
+      props.disabled ? props.bgColor : '#f1f5f9'};
   }
-   
-  
-`
+`;
+
