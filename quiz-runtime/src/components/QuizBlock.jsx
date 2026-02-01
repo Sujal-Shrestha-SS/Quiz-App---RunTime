@@ -22,6 +22,9 @@ const QuizBlock = ({ activeTopic }) => {
   }
 
   const handleNext = () => {
+
+    // if(!selectedOption) return; // not answered
+
     if(currentIndex < questions.length - 1){
       setCurrentIndex(prev => prev + 1);
       setSelectedOption(null);
@@ -49,7 +52,7 @@ const QuizBlock = ({ activeTopic }) => {
             setSelectedOption={setSelectedOption}
           />
 
-          <NavigateQuiz handlePrev={handlePrev} handleNext={handleNext} currentIndex={currentIndex} questions={questions} />
+          <NavigateQuiz handlePrev={handlePrev} handleNext={handleNext} currentIndex={currentIndex} questions={questions} isAnswered={!!selectedOption} />
 
 
 
