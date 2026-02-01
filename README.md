@@ -292,3 +292,29 @@ State resets automatically
 No useEffect
 
 No warnings
+
+
+# !selectedOption
+
+What does !selectedOption mean?
+
+! is the logical NOT operator.
+
+It converts a value to true or false, then flips it.
+
+Truth table for your case:
+selectedOption value	Boolean value	!selectedOption
+null	false	true ✅
+undefined	false	true ✅
+"" (empty string)	false	true ⚠️
+"Chelsea"	true	false ❌
+"PSG"	true	false ❌
+
+What !!selectedOption does
+
+!! means:
+
+“Convert this value into a strict boolean”
+
+in our isAnswered prop we passed {!!selectedOption} because we need to pass a boolean value to it
+because React DOM elements (like <button>, <input>) expect boolean attributes:
