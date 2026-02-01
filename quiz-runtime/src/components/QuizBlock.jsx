@@ -8,10 +8,12 @@ import questionsByTopic from '../data/questions'
 const QuizBlock = ({ activeTopic }) => {
 
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [selectedOption, setSelectedOption] = useState(null);
+  // const [selectedOption, setSelectedOption] = useState(null);
 
   const questions = questionsByTopic[activeTopic];
   const currentQuestion = questions[currentIndex];
+  const [answers, setAnswers] = useState({});
+
 
 
   const handlePrev = () => {
@@ -25,9 +27,11 @@ const QuizBlock = ({ activeTopic }) => {
 
     // if(!selectedOption) return; // not answered
 
+    if(!answers[currentQuestion.id]) return; //cannot move forward if unanswered
+
     if(currentIndex < questions.length - 1){
       setCurrentIndex(prev => prev + 1);
-      setSelectedOption(null);
+      // setSelectedOption(null);
     }
   }
 
@@ -48,11 +52,16 @@ const QuizBlock = ({ activeTopic }) => {
           <Options 
             options={currentQuestion.options}
             correctAns = {currentQuestion.answer}
-            selectedOption={selectedOption}
-            setSelectedOption={setSelectedOption}
+            selectedOption={answers[currentQuestion.id]}
+            setSelectedOption={(option) => 
+              setAnswers(prev => ({
+                ...prev,
+                [currentQuestion.id]: option
+              }))
+            }
           />
 
-          <NavigateQuiz handlePrev={handlePrev} handleNext={handleNext} currentIndex={currentIndex} questions={questions} isAnswered={!!selectedOption} />
+          <NavigateQuiz handlePrev={handlePrev} handleNext={handleNext} currentIndex={currentIndex} questions={questions} isAnswered={!!answers[currentQuestion.id]} />
 
 
 
