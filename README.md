@@ -538,3 +538,19 @@ onClick={fn} → pass the function
 onClick={fn()} → run the function now ❌
 
 onClick={() => fn(arg)} → delay + pass args ✅
+
+# onClick actual working explained with arrow function
+
+👉 The arrow function controls when the logic runs.
+onClick only tells React when to call whatever you give it.
+
+Who does what (clear separation)
+1️⃣ onClick
+
+Just a prop name
+
+React says:
+
+“When a click happens, I will call the value stored in onClick”
+
+That’s all.
