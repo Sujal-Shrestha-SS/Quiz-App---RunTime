@@ -528,3 +528,13 @@ Keeps all previous answers safe ✅
 Updates the current question ✅
 
 React re-renders ✅
+
+# onClick mental model
+
+One-line mental rule 🧠
+
+onClick={fn} → pass the function
+
+onClick={fn()} → run the function now ❌
+
+onClick={() => fn(arg)} → delay + pass args ✅
