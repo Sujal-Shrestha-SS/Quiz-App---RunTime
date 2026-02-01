@@ -1,4 +1,4 @@
-import React , {useEffect, useState} from 'react'
+import React , {useState} from 'react'
 import styled from 'styled-components'
 import LogoHeader from './LogoHeader'
 import Options from './Options'
@@ -13,11 +13,7 @@ const QuizBlock = ({ activeTopic }) => {
   const questions = questionsByTopic[activeTopic];
   const currentQuestion = questions[currentIndex];
 
-  useEffect(() => {
-  setCurrentIndex(0);
-  setSelectedOption(null);
-}, [activeTopic]);
-
+ 
 
   const handlePrev = () => {
     if(currentIndex > 0){

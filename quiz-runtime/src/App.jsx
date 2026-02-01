@@ -10,7 +10,7 @@ const App = () => {
     <Container>
 
       <Sidebar activeTopic={activeTopic} setActiveTopic={setActiveTopic} />
-      <QuizBlock activeTopic={activeTopic} />
+      <QuizBlock activeTopic={activeTopic} key={activeTopic} />
 
     </Container>
   )
