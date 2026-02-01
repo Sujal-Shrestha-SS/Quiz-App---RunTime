@@ -318,3 +318,84 @@ What !!selectedOption does
 
 in our isAnswered prop we passed {!!selectedOption} because we need to pass a boolean value to it
 because React DOM elements (like <button>, <input>) expect boolean attributes:
+
+
+# Replacing selectedOption state with answers state
+
+Right now, your state looks like this:
+const [currentIndex, setCurrentIndex] = useState(0);
+const [selectedOption, setSelectedOption] = useState(null);
+
+selectedOption is global for the whole quiz, not tied to a specific question.
+
+When you move to the next question, you do:
+
+setSelectedOption(null);
+
+
+That resets the option state for all questions, not just the current one.
+
+So when you go back to Question 1, selectedOption is null again → you can pick an option again.
+
+2️⃣ What we need instead
+
+We need state per question — so each question remembers what option was selected.
+
+✅ Solution: Use an object keyed by question ID
+
+Instead of a single selectedOption, use:
+const [answers, setAnswers] = useState({});
+
+
+answers is an object where:
+answers[questionId] = selectedOptionForThatQuestion
+
+
+Example after answering first question (id = 1):
+answers = { 1: "Chelsea" }
+
+3️⃣ Update Options to use per-question state
+
+<Options
+  options={currentQuestion.options}
+  correctAns={currentQuestion.answer}
+  selectedOption={answers[currentQuestion.id]}  // current question's answer
+  setSelectedOption={(option) =>
+    setAnswers(prev => ({
+      ...prev,
+      [currentQuestion.id]: option
+    }))
+  }
+/>
+
+
+4️⃣ Update navigation logic
+const handleNext = () => {
+  if (!answers[currentQuestion.id]) return; // cannot move forward if unanswered
+  if (currentIndex < questions.length - 1) {
+    setCurrentIndex(prev => prev + 1);
+  }
+};
+
+
+5️⃣ Benefits of this approach
+
+✅ Each question remembers the answer
+
+✅ Cannot skip unanswered questions
+
+✅ Going back shows previously selected option
+
+✅ Easy to calculate score at the end
+
+6️⃣ Mental model
+answers = {
+  1: "Chelsea",
+  2: "PSG",
+  3: "Palmeiras"
+}
+
+
+currentIndex just controls which question is shown
+
+answers[currentQuestion.id] is the state for that question
