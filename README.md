@@ -182,3 +182,113 @@ It passes in:
 props = { borderColor: "#22c55e", ... }
 
 The function returns "#22c55e" → gets inserted as the CSS value.
+
+
+# key prop in React
+
+key is a special prop reserved by React itself.
+
+React uses it internally to:
+
+identify components
+
+track them between renders
+
+decide whether to reuse or recreate a component
+
+2️⃣ Why it’s “special”
+
+Unlike normal props:
+<MyComponent title="Quiz" />
+
+key:
+
+❌ is not passed to your component
+
+❌ cannot be accessed via props
+
+✅ is consumed only by React
+
+function MyComponent(props) {
+  console.log(props.key); // undefined ❌
+}
+
+
+1️⃣ What is key in React (in simple terms)
+
+key is a special prop that React uses to identify a component instance.
+
+React’s internal question is:
+
+“Is this the same component as before, or a new one?”
+
+The answer comes from key.
+
+2️⃣ What key={activeTopic} literally means
+
+<QuizBlock key={activeTopic} activeTopic={activeTopic} />
+
+Here:
+
+activeTopic might be "HTML", "CSS", "JS", "React"
+
+So React sees:
+<QuizBlock key="HTML" />
+
+Then later:
+<QuizBlock key="CSS" />
+
+👉 Different key = different component
+
+3️⃣ What React does internally
+When key stays the same
+
+<QuizBlock key="HTML" />
+→ <QuizBlock key="HTML" />
+
+React thinks:
+
+“Same component → keep state”
+
+✔ useState values remain
+
+When key changes
+
+<QuizBlock key="HTML" />
+→ <QuizBlock key="CSS" />
+
+React thinks:
+
+“This is NOT the same component”
+
+So React:
+
+Unmounts the old QuizBlock
+
+Destroys all its state
+
+Mounts a brand-new QuizBlock
+
+Result:
+useState(0)        // resets
+useState(null)     // resets
+
+4️⃣ Why this fixes your problem perfectly
+
+Without key:
+
+React reuses the same component
+
+currentIndex stays whatever it was
+
+You must manually reset it
+
+With key:
+
+New topic = new component
+
+State resets automatically
+
+No useEffect
+
+No warnings
