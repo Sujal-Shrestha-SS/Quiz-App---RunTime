@@ -399,3 +399,132 @@ answers = {
 currentIndex just controls which question is shown
 
 answers[currentQuestion.id] is the state for that question
+
+
+# setSelectedOption prop code explained
+
+setSelectedOption={(option) =>
+    setAnswers(prev => ({
+      ...prev,
+      [currentQuestion.id]: option
+    }))
+}
+
+
+1️⃣ Context
+
+answers is a state object in QuizBlock:
+
+const [answers, setAnswers] = useState({});
+
+Its shape is like this:
+answers = {
+  1: "Chelsea",
+  2: "PSG"
+};
+
+
+Each key is a question ID and the value is the selected option for that question.
+
+currentQuestion.id is the ID of the current question.
+
+option is the answer the user just clicked.
+
+2️⃣ Step by step breakdown
+
+(option) => 
+
+This is an arrow function that receives the clicked option as its parameter.
+
+setAnswers(prev => ...)
+
+setAnswers can take a function: prev => newState
+
+prev is the current state of answers
+
+Using a function ensures we always get the latest state, which is important if multiple clicks happen quickly.
+
+({
+  ...prev,
+  [currentQuestion.id]: option
+})
+
+
+a) ...prev
+
+This is the spread operator
+
+It copies all existing key-value pairs from answers into the new object
+
+Example:
+
+prev = { 1: "Chelsea" }
+new object = { ...prev } // { 1: "Chelsea" }
+
+
+b) [currentQuestion.id]: option
+
+This adds or updates the key corresponding to the current question
+
+Example:
+
+currentQuestion.id = 2
+option = "PSG"
+
+
+After spreading prev, we add/update the key:
+{
+  ...prev,             // {1: "Chelsea"}
+  2: "PSG"             // add new key
+}
+// Result: {1: "Chelsea", 2: "PSG"}
+
+
+If the key already exists (user revisits the question), it overwrites the previous value.
+
+✅ Why this pattern is important
+
+Immutable update
+
+We don’t directly modify answers
+
+We create a new object, which is required in React to trigger re-render.
+
+Keeps all previous answers
+
+...prev ensures we don’t lose answers for other questions.
+
+Dynamic key updates
+
+[currentQuestion.id] allows us to update any question without hardcoding keys.
+
+3️⃣ Visual Example
+
+Suppose answers initially:
+
+answers = { 1: "Chelsea" }
+
+User clicks on Question 2, option "PSG":
+
+setAnswers(prev => ({
+  ...prev,
+  [2]: "PSG"
+}))
+
+
+Step by step:
+
+...prev → {1: "Chelsea"}
+
+[2]: "PSG" → {1: "Chelsea", 2: "PSG"}
+✅ Perfect, state updated correctly.
+
+4️⃣ Summary in plain English
+
+When a user selects an option, take the current answers object, copy all existing answers, and set/update the current question’s answer.
+
+Keeps all previous answers safe ✅
+
+Updates the current question ✅
+
+React re-renders ✅
