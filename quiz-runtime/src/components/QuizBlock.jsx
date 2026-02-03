@@ -97,7 +97,7 @@ const QuizArea = styled.div`
 const QuizContent = styled.div`
   display: flex;
   flex-direction: column;
-  /* justify-content: center; */
+  justify-content: center;
   align-items: center;
   background-color: black;
   max-width: 1100px;
