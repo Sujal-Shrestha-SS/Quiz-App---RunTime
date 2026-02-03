@@ -77,23 +77,18 @@ export default QuizBlock
 
 const QuizArea = styled.div`
   flex: 1;
-  
-  margin: 20px;
-  /* padding: 20px; */
-
-  background-color: #cb4b4b;
-  border-radius: 12px;
-
-  overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin: 24px;
+  background-color: #f8fafc;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 
   display: flex;
   flex-direction: column;
   align-items: center;
-  
-  
 
+  font-family: 'Inter', sans-serif;
 `
+
 const QuizContent = styled.div`
   display: flex;
   flex-direction: column;
