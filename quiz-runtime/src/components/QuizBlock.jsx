@@ -43,7 +43,7 @@ const QuizBlock = ({ activeTopic }) => {
 
       <QuizContent>
 
-         <Timer>30</Timer>
+         
 
           <QuestionBlock>
             {currentQuestion.id}. {currentQuestion.question}
@@ -108,25 +108,6 @@ const QuizContent = styled.div`
 
 
 `
-const Timer = styled.div`
-  width: 88px;
-  height: 88px;
-  margin: 20px;
-  border-radius: 50%;
-  background-color: #ef4444;   /* red = urgency */
-
-  color: #ffffff;
-  font-size: 40px;
-  font-weight: 600;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-`
-
-
 
 const QuestionBlock = styled.div`
   max-width: 800px;  
