@@ -1,56 +1,54 @@
 import React from 'react'
 import styled from 'styled-components'
 
-const Sidebar = ({activeTopic, setActiveTopic}) => {
+const Sidebar = ({ activeTopic, setActiveTopic }) => {
   return (
-    
-        <SideMenu>
-            
-        Hello
+    <SideMenu>
+      <Brand>Quiz App</Brand>
 
-        <HomeBtn>Home</HomeBtn>
+      <HomeBtn>Home</HomeBtn>
 
-        <QuizTopics
-          onClick={() => setActiveTopic('HTML')}
+      <NavSection>
+        <NavItem
           active={activeTopic === 'HTML'}
+          onClick={() => setActiveTopic('HTML')}
         >
           HTML
-        </QuizTopics>
+        </NavItem>
 
         <Divider />
-        <QuizTopics
-          onClick={() => setActiveTopic('CSS')}
+
+        <NavItem
           active={activeTopic === 'CSS'}
+          onClick={() => setActiveTopic('CSS')}
         >
           CSS
-        </QuizTopics>
+        </NavItem>
 
         <Divider />
-        <QuizTopics
-          onClick={() => setActiveTopic('JS')}
+
+        <NavItem
           active={activeTopic === 'JS'}
+          onClick={() => setActiveTopic('JS')}
         >
-          JS
-        </QuizTopics>
+          JavaScript
+        </NavItem>
 
         <Divider />
-        <QuizTopics
-          onClick={() => setActiveTopic('React')}
+
+        <NavItem
           active={activeTopic === 'React'}
+          onClick={() => setActiveTopic('React')}
         >
           React
-        </QuizTopics>
-
-        <Divider />
-        
-
-        </SideMenu>
-
-    
+        </NavItem>
+      </NavSection>
+    </SideMenu>
   )
 }
 
 export default Sidebar
+
 
 
 
