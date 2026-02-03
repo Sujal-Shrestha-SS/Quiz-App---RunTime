@@ -53,7 +53,7 @@ export default Sidebar
 
 const SideMenu = styled.nav`
   width: 260px;
-  height: 100vh;
+  height: calc(100vh - 48px);
   background-color: #0f172a;
 
   padding: 24px 20px;
