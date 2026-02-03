@@ -51,47 +51,69 @@ export default Sidebar
 
 
 
-
 const SideMenu = styled.nav`
-  background-color: red;
-  width: 20%;
-  height: calc(100vh - 40px);
+  width: 260px;
+  height: 100vh;
+  background-color: #0f172a;
 
+  padding: 24px 20px;
   display: flex;
   flex-direction: column;
-  padding: 20px;
-  gap: 12px;
-  overflow: hidden;
+  gap: 24px;
+
+  font-family: 'Inter', sans-serif;
 `
 
+const Brand = styled.div`
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  letter-spacing: 0.5px;
+`
 
-const QuizTopics = styled.button`
-  padding: 12px;
+const NavSection = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`
+
+const NavItem = styled.button`
+  padding: 14px 16px;
+  border-radius: 10px;
   border: none;
-  border-radius: 6px;
-  background-color: white;
+
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+
+  background-color: ${({ active }) =>
+    active ? '#2563EB' : 'transparent'};
+  color: ${({ active }) =>
+    active ? '#ffffff' : '#cbd5f5'};
+
   cursor: pointer;
-  font-size: 16px;
+  transition: all 0.2s ease;
 
   &:hover {
-    background-color: #f0f0f0;
+    background-color: ${({ active }) =>
+      active ? '#2563EB' : '#1e293b'};
+    color: #ffffff;
   }
 `
 
-const HomeBtn = styled(QuizTopics)`
-  background-color: #ffd700; /* different color */
+const HomeBtn = styled(NavItem)`
+  background-color: #22c55e;
+  color: #ffffff;
+  font-weight: 600;
 
   &:hover {
-    background-color: #ffcc00;
+    background-color: #16a34a;
   }
 `
-
 
 const Divider = styled.hr`
-  width: 100%;
   border: none;
-  border-top: 2px solid rgba(255, 255, 255, 0.7);
-  margin: 16px 0;
+  border-top: 1px solid #334155;
+  margin: 4px 0;
 `
-
-
