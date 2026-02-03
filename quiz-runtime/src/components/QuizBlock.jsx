@@ -106,23 +106,23 @@ const QuizContent = styled.div`
 
 
 const QuestionBlock = styled.div`
-  max-width: 800px;  
-  width: 100%;               /* reference width */
-  padding: 24px 32px;
-  
+  width: 100%;
+  padding: 28px 32px;
+
   font-size: 22px;
   font-weight: 600;
-  line-height: 1.4;
-  margin-bottom: 20px;
-  background-color: #e0f2fe;    /* softer than aqua */
+  line-height: 1.5;
+
+  background-color: #f1f5f9;
   color: #0f172a;
 
   text-align: center;
 
   border-radius: 12px;
-  border: 2px solid #bae6fd;
+  border: 1px solid #e2e8f0;
 
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  margin-bottom: 28px;
 `
+
 
 
