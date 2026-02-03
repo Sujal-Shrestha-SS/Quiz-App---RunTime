@@ -90,19 +90,20 @@ const QuizArea = styled.div`
 `
 
 const QuizContent = styled.div`
+  background-color: #ffffff;
+  max-width: 900px;
+  width: 100%;
+  padding: 32px 40px;
+  margin: 24px;
+
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  background-color: black;
-  max-width: 1100px;
-  width: 100%;
-  height: 100%;
-  margin: 20px;
-
-
-
 `
+
 
 const QuestionBlock = styled.div`
   max-width: 800px;  
