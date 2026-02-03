@@ -78,7 +78,7 @@ export default QuizBlock
 const QuizArea = styled.div`
   flex: 1;
   margin: 24px;
-  background-color: #f8fafc;
+  background-color: #dadada;
   border-radius: 16px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 
@@ -113,7 +113,7 @@ const QuestionBlock = styled.div`
   font-weight: 600;
   line-height: 1.5;
 
-  background-color: #f1f5f9;
+  background-color: #dadada;
   color: #0f172a;
 
   text-align: center;
