@@ -1,17 +1,25 @@
 import React from 'react'
 import styled from 'styled-components'
+import { useNavigate, useLocation } from 'react-router-dom'
 
-const Sidebar = ({ activeTopic, setActiveTopic }) => {
+const Sidebar = () => {
+  const navigate = useNavigate()
+  const location = useLocation()
+
+  const activeTopic = location.pathname.split('/')[2]
+
   return (
     <SideMenu>
       <Brand>Quiz App</Brand>
 
-      <HomeBtn>Home</HomeBtn>
+      <HomeBtn onClick={() => navigate('/')}>
+        Home
+      </HomeBtn>
 
       <NavSection>
         <NavItem
           active={activeTopic === 'HTML'}
-          onClick={() => setActiveTopic('HTML')}
+          onClick={() => navigate('/quiz/HTML')}
         >
           HTML
         </NavItem>
@@ -20,7 +28,7 @@ const Sidebar = ({ activeTopic, setActiveTopic }) => {
 
         <NavItem
           active={activeTopic === 'CSS'}
-          onClick={() => setActiveTopic('CSS')}
+          onClick={() => navigate('/quiz/CSS')}
         >
           CSS
         </NavItem>
@@ -29,7 +37,7 @@ const Sidebar = ({ activeTopic, setActiveTopic }) => {
 
         <NavItem
           active={activeTopic === 'JS'}
-          onClick={() => setActiveTopic('JS')}
+          onClick={() => navigate('/quiz/JS')}
         >
           JavaScript
         </NavItem>
@@ -38,7 +46,7 @@ const Sidebar = ({ activeTopic, setActiveTopic }) => {
 
         <NavItem
           active={activeTopic === 'React'}
-          onClick={() => setActiveTopic('React')}
+          onClick={() => navigate('/quiz/React')}
         >
           React
         </NavItem>
@@ -48,6 +56,7 @@ const Sidebar = ({ activeTopic, setActiveTopic }) => {
 }
 
 export default Sidebar
+
 
 
 
