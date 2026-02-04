@@ -1,78 +1,76 @@
-import React , { useState} from 'react'
+import React, { useState, useEffect } from 'react'
 import styled from 'styled-components'
+import { useParams } from 'react-router-dom'
+
 import LogoHeader from './LogoHeader'
 import Options from './Options'
 import NavigateQuiz from './NavigateQuiz'
 import questionsByTopic from '../data/questions'
 
-const QuizBlock = ({ activeTopic }) => {
+const QuizBlock = () => {
+  const { topic } = useParams()
 
-  const [currentIndex, setCurrentIndex] = useState(0);
-  // const [selectedOption, setSelectedOption] = useState(null);
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const [answers, setAnswers] = useState({})
 
-  const questions = questionsByTopic[activeTopic];
-  const currentQuestion = questions[currentIndex];
-  const [answers, setAnswers] = useState({});
+  const questions = questionsByTopic[topic]
+  const currentQuestion = questions[currentIndex]
 
-
+  // 🔁 Reset when topic changes
+  useEffect(() => {
+    setCurrentIndex(0)
+    setAnswers({})
+  }, [topic])
 
   const handlePrev = () => {
-    if(currentIndex > 0){
-      setCurrentIndex(prev => prev - 1);
-      
+    if (currentIndex > 0) {
+      setCurrentIndex(prev => prev - 1)
     }
   }
 
   const handleNext = () => {
+    if (!answers[currentQuestion.id]) return
 
-    // if(!selectedOption) return; // not answered
-
-    if(!answers[currentQuestion.id]) return; //cannot move forward if unanswered
-
-    if(currentIndex < questions.length - 1){
-      setCurrentIndex(prev => prev + 1);
-      // setSelectedOption(null);
+    if (currentIndex < questions.length - 1) {
+      setCurrentIndex(prev => prev + 1)
     }
   }
 
   return (
     <QuizArea>
-
       <LogoHeader />
 
-
       <QuizContent>
+        <QuestionBlock>
+          {currentQuestion.id}. {currentQuestion.question}
+        </QuestionBlock>
 
-         
+        <Options
+          options={currentQuestion.options}
+          correctAns={currentQuestion.answer}
+          selectedOption={answers[currentQuestion.id]}
+          setSelectedOption={(option) =>
+            setAnswers(prev => ({
+              ...prev,
+              [currentQuestion.id]: option
+            }))
+          }
+        />
 
-          <QuestionBlock>
-            {currentQuestion.id}. {currentQuestion.question}
-          </QuestionBlock>
-
-          <Options 
-            options={currentQuestion.options}
-            correctAns = {currentQuestion.answer}
-            selectedOption={answers[currentQuestion.id]}
-            setSelectedOption={(option) => 
-              setAnswers(prev => ({
-                ...prev,
-                [currentQuestion.id]: option
-              }))
-            }
-          />
-
-          <NavigateQuiz handlePrev={handlePrev} handleNext={handleNext} currentIndex={currentIndex} questions={questions} isAnswered={!!answers[currentQuestion.id]} />
-
-
-
+        <NavigateQuiz
+          handlePrev={handlePrev}
+          handleNext={handleNext}
+          currentIndex={currentIndex}
+          questions={questions}
+          isAnswered={!!answers[currentQuestion.id]}
+        />
       </QuizContent>
-
-     
     </QuizArea>
   )
 }
 
 export default QuizBlock
+
 
 
 const QuizArea = styled.div`
