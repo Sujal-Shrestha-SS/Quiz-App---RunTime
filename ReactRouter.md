@@ -123,3 +123,27 @@ import { NavLink } from "react-router-dom";
 </NavLink>
 
 
+# 5. useNavigate (programmatic navigation)
+
+When you need to redirect after:
+
+form submit
+
+login
+
+button click
+
+import { useNavigate } from "react-router-dom";
+
+function Login() {
+  const navigate = useNavigate();
+
+  function handleLogin() {
+    // login logic
+    navigate("/dashboard");
+  }
+
+  return <button onClick={handleLogin}>Login</button>;
+}
+
+
