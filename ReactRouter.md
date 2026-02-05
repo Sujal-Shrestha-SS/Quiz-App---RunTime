@@ -41,3 +41,29 @@ Replace React state
 Think of it as:
 
 “When the URL looks like this, show this UI.”
+
+
+# 2. Installation & setup
+
+npm install react-router-dom
+
+Wrap your app with BrowserRouter:
+import { BrowserRouter } from "react-router-dom";
+
+function App() {
+  return (
+    <BrowserRouter>
+      {/* your routes go here */}
+    </BrowserRouter>
+  );
+}
+
+export default App;
+
+BrowserRouter:
+
+Uses HTML5 history API
+
+Gives routing context to the whole app
+
+⚠️ You should only have ONE BrowserRouter.
