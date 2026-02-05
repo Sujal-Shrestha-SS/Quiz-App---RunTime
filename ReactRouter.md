@@ -67,3 +67,31 @@ Uses HTML5 history API
 Gives routing context to the whole app
 
 ⚠️ You should only have ONE BrowserRouter.
+
+
+# 3. Routes and Route (the foundation)
+
+Basic routing:
+import { Routes, Route } from "react-router-dom";
+import Home from "./Home";
+import About from "./About";
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+
+Key ideas
+
+<Routes> replaces <Switch> (old versions)
+
+element takes JSX, not a component reference
+
+Only the best match renders
