@@ -17,3 +17,27 @@
 15. Relative vs absolute paths
 16. Common mistakes to avoid
 17. What you should practice next
+
+
+
+# 1. What React Router is (and is not)
+
+React Router lets you:
+
+Map URLs → React components
+
+Navigate without page reloads
+
+Build multi-page experiences in a single-page app
+
+It does not:
+
+Fetch data
+
+Handle auth by itself
+
+Replace React state
+
+Think of it as:
+
+“When the URL looks like this, show this UI.”
