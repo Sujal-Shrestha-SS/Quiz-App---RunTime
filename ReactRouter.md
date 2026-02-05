@@ -95,3 +95,31 @@ Key ideas
 element takes JSX, not a component reference
 
 Only the best match renders
+
+
+# 4. Navigation (links vs anchors)
+❌ Don’t do this
+
+<a href="/about">About</a>
+
+This reloads the page.
+
+✅ Do this
+
+import { Link } from "react-router-dom";
+
+<Link to="/about">About</Link>
+
+
+NavLink (for active styles)
+
+import { NavLink } from "react-router-dom";
+
+<NavLink
+  to="/about"
+  className={({ isActive }) => isActive ? "active" : ""}
+>
+  About
+</NavLink>
+
+
