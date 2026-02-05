@@ -147,3 +147,20 @@ function Login() {
 }
 
 
+# 6. URL params (dynamic routes)
+Route definition
+
+<Route path="/users/:id" element={<User />} />
+
+
+Access the param
+
+import { useParams } from "react-router-dom";
+
+function User() {
+  const { id } = useParams();
+
+  return <h1>User ID: {id}</h1>;
+}
+
+
