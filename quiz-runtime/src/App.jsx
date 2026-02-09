@@ -17,7 +17,7 @@ const App = () => {
 
         <Routes>
           <Route path="/" element={<HomePage score={htmlScore} />} />
-          <Route path="/quiz/:topic" element={<QuizBlock setScore={setHtmlScore} />} />
+          <Route path="/quiz/:topic" element={<QuizBlock score={htmlScore} setScore={setHtmlScore} />} />
         </Routes>
 
       </Container>
