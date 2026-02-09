@@ -7,7 +7,7 @@ import Options from './Options'
 import NavigateQuiz from './NavigateQuiz'
 import questionsByTopic from '../data/questions'
 
-const QuizBlock = () => {
+const QuizBlock = ({ setHtmlScore }) => {
   const { topic } = useParams()
 
   const [currentIndex, setCurrentIndex] = useState(0)
@@ -49,12 +49,18 @@ const QuizBlock = () => {
           options={currentQuestion.options}
           correctAns={currentQuestion.answer}
           selectedOption={answers[currentQuestion.id]}
-          setSelectedOption={(option) =>
+          setSelectedOption={(option, isCorrect) => {
             setAnswers(prev => ({
               ...prev,
               [currentQuestion.id]: option
             }))
-          }
+
+            if(isCorrect) {
+              setHtmlScore(prev => prev + 1)
+              
+            }
+          }}
+
         />
 
         <NavigateQuiz
