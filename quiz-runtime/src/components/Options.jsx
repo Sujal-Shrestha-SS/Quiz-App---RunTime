@@ -4,9 +4,12 @@ import styled from 'styled-components'
 const Options = ({options, correctAns, selectedOption, setSelectedOption}) => {
 
   const handleClick = (option) => {
-    if(selectedOption) return; // block re-click
-    setSelectedOption(option);
-  };
+  if (selectedOption) return // block re-click
+
+  const isCorrect = option === correctAns
+  setSelectedOption(option, isCorrect)
+}
+
 
   const getBackgroundColor = (option) => {
     if(!selectedOption) return 'white';
