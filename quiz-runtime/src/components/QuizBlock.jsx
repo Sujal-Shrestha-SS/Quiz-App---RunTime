@@ -7,7 +7,7 @@ import Options from './Options'
 import NavigateQuiz from './NavigateQuiz'
 import questionsByTopic from '../data/questions'
 
-const QuizBlock = ({ setHtmlScore }) => {
+const QuizBlock = ({ setScore }) => {
   const { topic } = useParams()
 
   const [currentIndex, setCurrentIndex] = useState(0)
@@ -15,6 +15,7 @@ const QuizBlock = ({ setHtmlScore }) => {
 
   const questions = questionsByTopic[topic]
   const currentQuestion = questions[currentIndex]
+  
 
   // 🔁 Reset when topic changes
   useEffect(() => {
@@ -55,10 +56,13 @@ const QuizBlock = ({ setHtmlScore }) => {
               [currentQuestion.id]: option
             }))
 
-            if(isCorrect) {
-              setHtmlScore(prev => prev + 1)
-              
-            }
+            if (isCorrect) {
+                setScore(prev => ({
+                  ...prev,
+                  [topic]: prev[topic] + 1
+                }))
+                
+              }
           }}
 
         />
