@@ -64,6 +64,8 @@ const QuizBlock = ({score, setScore, onComplete, completedTopics }) => {
               <p>
                 Score: {score[topic] || 0}/{questions.length}
               </p>
+
+              <TryAgain>Try Again</TryAgain>
             </Completion>
           ) : (
 
@@ -171,3 +173,30 @@ const Completion = styled.div`
   color: #16a34a; /* green */
 `;
 
+const TryAgain = styled.button`
+  background-color: #2563eb;
+  color: #ffffff;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+    background-color: #1e40af;
+  }
+
+  &:disabled {
+    background-color: #93c5fd;
+    cursor: not-allowed;
+    transform: none;
+  }
+`;
