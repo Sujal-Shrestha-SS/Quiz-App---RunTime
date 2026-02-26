@@ -7,7 +7,7 @@ import Options from './Options'
 import NavigateQuiz from './NavigateQuiz'
 import questionsByTopic from '../data/questions'
 
-const QuizBlock = ({ setScore }) => {
+const QuizBlock = ({ setScore, onComplete }) => {
   const { topic } = useParams()
 
   const [currentIndex, setCurrentIndex] = useState(0)
@@ -29,13 +29,25 @@ const QuizBlock = ({ setScore }) => {
     }
   }
 
-  const handleNext = () => {
-    if (!answers[currentQuestion.id]) return
+  // const handleNext = () => {
+  //   if (!answers[currentQuestion.id]) return
 
-    if (currentIndex < questions.length - 1) {
-      setCurrentIndex(prev => prev + 1)
-    }
+  //   if (currentIndex < questions.length - 1) {
+  //     setCurrentIndex(prev => prev + 1)
+  //   }
+  // }
+
+  const handleNext = () => {
+  if (!answers[currentQuestion.id]) return;
+
+  if (currentIndex < questions.length - 1) {
+    setCurrentIndex(prev => prev + 1);
+  } else {
+    // last question answered → mark topic complete
+    onComplete(topic);  // calls App's completeTopic
+    
   }
+};
 
   return (
     <QuizArea>
