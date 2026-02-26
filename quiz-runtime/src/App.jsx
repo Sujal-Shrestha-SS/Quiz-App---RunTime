@@ -37,7 +37,7 @@ const completeTopic = (topic) => {
 
         <Routes>
           <Route path="/" element={<HomePage score={scores} />} />
-          <Route path="/quiz/:topic" element={<QuizBlock score={scores} setScore={setScores} onComplete={completeTopic} />} />
+          <Route path="/quiz/:topic" element={<QuizBlock score={scores} setScore={setScores} onComplete={completeTopic} completedTopics = {completedTopics}/>} />
         </Routes>
 
       </Container>
