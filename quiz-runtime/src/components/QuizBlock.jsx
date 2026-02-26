@@ -7,11 +7,11 @@ import Options from './Options'
 import NavigateQuiz from './NavigateQuiz'
 import questionsByTopic from '../data/questions'
 
-const QuizBlock = ({ setScore, onComplete }) => {
+const QuizBlock = ({score, setScore, onComplete, completedTopics }) => {
   const { topic } = useParams()
 
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [finished, setFinished] = useState(false);
+  const [finished, setFinished] = useState(completedTopics[topic] || false);
   const [answers, setAnswers] = useState({})
 
   const questions = questionsByTopic[topic]
@@ -22,7 +22,8 @@ const QuizBlock = ({ setScore, onComplete }) => {
   useEffect(() => {
     setCurrentIndex(0)
     setAnswers({})
-  }, [topic])
+    setFinished(completedTopics[topic] || false)
+  }, [topic, completedTopics])
 
   const handlePrev = () => {
     if (currentIndex > 0) {
@@ -61,7 +62,7 @@ const QuizBlock = ({ setScore, onComplete }) => {
             <Completion>
               <h2>You have completed the quiz!</h2>
               <p>
-                Score: {setScore[topic] || 0}/{questions.length}
+                Score: {score[topic] || 0}/{questions.length}
               </p>
             </Completion>
           ) : (
