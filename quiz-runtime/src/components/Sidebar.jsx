@@ -20,7 +20,7 @@ const Sidebar = ({completedTopics}) => {
 
   const handleNavigate = (topic) => {
     if (isLocked(topic)) {
-      alert('Finish previous topic first!');
+      
       return;
     }
     navigate(`/quiz/${topic}`);
