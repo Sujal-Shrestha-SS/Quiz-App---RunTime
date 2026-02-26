@@ -2,11 +2,29 @@ import React from 'react'
 import styled from 'styled-components'
 import { useNavigate, useLocation } from 'react-router-dom'
 
-const Sidebar = () => {
+const Sidebar = ({completedTopics}) => {
   const navigate = useNavigate()
   const location = useLocation()
 
-  const activeTopic = location.pathname.split('/')[2]
+  const activeTopic = location.pathname.split('/')[2];
+
+    // helper to check if topic is locked
+  const isLocked = (topic) => {
+    // HTML is always unlocked
+    if (topic === 'HTML') return false;
+    // other topics unlocked only if previous topic completed
+    if (topic === 'CSS') return !completedTopics['HTML'];
+    if (topic === 'JS') return !completedTopics['CSS'];
+    if (topic === 'React') return !completedTopics['JS'];
+  };
+
+  const handleNavigate = (topic) => {
+    if (isLocked(topic)) {
+      alert('Finish previous topic first!');
+      return;
+    }
+    navigate(`/quiz/${topic}`);
+  };
 
   return (
     <SideMenu>
@@ -19,7 +37,7 @@ const Sidebar = () => {
       <NavSection>
         <NavItem
           active={activeTopic === 'HTML'}
-          onClick={() => navigate('/quiz/HTML')}
+          onClick={() => handleNavigate('HTML')}
         >
           HTML
         </NavItem>
@@ -28,7 +46,8 @@ const Sidebar = () => {
 
         <NavItem
           active={activeTopic === 'CSS'}
-          onClick={() => navigate('/quiz/CSS')}
+          onClick={() => handleNavigate('CSS')}
+          disabled={isLocked('CSS')}
         >
           CSS
         </NavItem>
@@ -37,7 +56,8 @@ const Sidebar = () => {
 
         <NavItem
           active={activeTopic === 'JS'}
-          onClick={() => navigate('/quiz/JS')}
+          onClick={() => handleNavigate('JS')}
+          disabled={isLocked('JS')}
         >
           JavaScript
         </NavItem>
@@ -46,7 +66,8 @@ const Sidebar = () => {
 
         <NavItem
           active={activeTopic === 'React'}
-          onClick={() => navigate('/quiz/React')}
+          onClick={() => handleNavigate('React')}
+          disabled={isLocked('React')}
         >
           React
         </NavItem>
