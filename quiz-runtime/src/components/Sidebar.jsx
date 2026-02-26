@@ -112,25 +112,24 @@ const NavItem = styled.button`
   padding: 14px 16px;
   border-radius: 10px;
   border: none;
-
   font-size: 15px;
   font-weight: 500;
   text-align: left;
 
-  background-color: ${({ active }) =>
-    active ? '#2563EB' : 'transparent'};
-  color: ${({ active }) =>
-    active ? '#ffffff' : '#cbd5f5'};
+  background-color: ${({ active, disabled }) =>
+    active ? '#2563EB' : disabled ? '#334155' : 'transparent'};
+  color: ${({ active, disabled }) =>
+    active ? '#ffffff' : disabled ? '#94a3b8' : '#cbd5f5'};
 
-  cursor: pointer;
+  cursor: ${({ disabled }) => (disabled ? 'not-allowed' : 'pointer')};
   transition: all 0.2s ease;
 
   &:hover {
-    background-color: ${({ active }) =>
-      active ? '#2563EB' : '#1e293b'};
-    color: #ffffff;
+    background-color: ${({ active, disabled }) =>
+      active ? '#2563EB' : disabled ? '#334155' : '#1e293b'};
+    color: ${({ disabled }) => (disabled ? '#94a3b8' : '#ffffff')};
   }
-`
+`;
 
 const HomeBtn = styled(NavItem)`
   background-color: #22c55e;
