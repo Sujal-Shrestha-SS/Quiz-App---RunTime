@@ -1,7 +1,7 @@
 import React from 'react'
 import styled from 'styled-components'
 
-const NavigateQuiz = ({handlePrev, handleNext, currentIndex, questions, isAnswered}) => {
+const NavigateQuiz = ({handlePrev, handleNext, currentIndex,  isAnswered}) => {
   return (
     <NavQuiz>
     
@@ -13,7 +13,7 @@ const NavigateQuiz = ({handlePrev, handleNext, currentIndex, questions, isAnswer
                 </NavBtns>
     
                 <NavBtns onClick={handleNext} 
-                  disabled={!isAnswered || currentIndex === questions.length - 1}>
+                  disabled={!isAnswered}>
                     Next
                 </NavBtns>
     
