@@ -23,10 +23,16 @@ const App = () => {
 });
 
 // function to mark topic complete
-const completeTopic = (topic) => {
-  setCompletedTopics(prev => ({ ...prev, [topic]: true }));
-};
+// const completeTopic = (topic) => {
+//   setCompletedTopics(prev => ({ ...prev, [topic]: true }));
+// };
 
+const completeTopic = (topic, status = true) => {
+  setCompletedTopics(prev => ({
+    ...prev,
+    [topic]: status
+  }))
+}
 
  
 
