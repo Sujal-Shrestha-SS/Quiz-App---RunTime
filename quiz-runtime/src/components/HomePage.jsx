@@ -1,6 +1,9 @@
 import styled from "styled-components";
+import { useNavigate } from "react-router-dom";
 
 const HomePage = () => {
+  const navigate = useNavigate();
+
   return (
     <HomeWrapper>
       <Card>
@@ -25,7 +28,7 @@ const HomePage = () => {
 
           <li>The goal is to create a structured learning path from beginner to advanced concepts.</li>
         </Docs>
-        <Play>Go To Quiz</Play>
+        <Play onClick={() => navigate('/quiz/HTML')}>Go To Quiz</Play>
       </Card>
     </HomeWrapper>
   );
