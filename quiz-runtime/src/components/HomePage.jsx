@@ -25,6 +25,7 @@ const HomePage = () => {
 
           <li>The goal is to create a structured learning path from beginner to advanced concepts.</li>
         </Docs>
+        <Play>Go To Quiz</Play>
       </Card>
     </HomeWrapper>
   );
@@ -49,7 +50,9 @@ const Card = styled.div`
   background: white;
   border-radius: 20px;
   padding: 45px 55px;
-
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   box-shadow: 0 20px 45px rgba(0,0,0,0.2);
 `;
 
@@ -74,4 +77,34 @@ const Docs = styled.ul`
   line-height: 1.9;
   color: #374151;
   padding-left: 22px;
+`;
+
+const Play = styled.button`
+  background-color: #2563eb;
+  color: #ffffff;
+  padding: 12px 24px;
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 20%;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+    background-color: #1e40af;
+  }
+
+  &:disabled {
+    background-color: #93c5fd;
+    cursor: not-allowed;
+    transform: none;
+  }
 `;
