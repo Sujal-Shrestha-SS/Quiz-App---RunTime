@@ -15,16 +15,29 @@ const App = () => {
     React: 0
   });
 
+  const [completedTopics, setCompletedTopics] = useState({
+  HTML: false,
+  CSS: false,
+  JS: false,
+  React: false,
+});
+
+// function to mark topic complete
+const completeTopic = (topic) => {
+  setCompletedTopics(prev => ({ ...prev, [topic]: true }));
+};
+
+
  
 
   return (
     <BrowserRouter>
       <Container>
-        <Sidebar />
+        <Sidebar completedTopics={completedTopics} />
 
         <Routes>
           <Route path="/" element={<HomePage score={scores} />} />
-          <Route path="/quiz/:topic" element={<QuizBlock score={scores} setScore={setScores} />} />
+          <Route path="/quiz/:topic" element={<QuizBlock score={scores} setScore={setScores} onComplete={completeTopic} />} />
         </Routes>
 
       </Container>
