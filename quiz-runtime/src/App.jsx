@@ -8,7 +8,14 @@ import { useState } from 'react'
 
 const App = () => {
 
-  const [htmlScore, setHtmlScore] = useState(0);
+  const [scores, setScores] = useState({
+    HTML: 0,
+    CSS: 0,
+    JS: 0,
+    React: 0
+  });
+
+ 
 
   return (
     <BrowserRouter>
@@ -16,8 +23,8 @@ const App = () => {
         <Sidebar />
 
         <Routes>
-          <Route path="/" element={<HomePage score={htmlScore} />} />
-          <Route path="/quiz/:topic" element={<QuizBlock score={htmlScore} setScore={setHtmlScore} />} />
+          <Route path="/" element={<HomePage score={scores} />} />
+          <Route path="/quiz/:topic" element={<QuizBlock score={scores} setScore={setScores} />} />
         </Routes>
 
       </Container>
