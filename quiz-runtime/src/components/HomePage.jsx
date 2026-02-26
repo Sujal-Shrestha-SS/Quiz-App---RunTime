@@ -1,7 +1,7 @@
 import styled from 'styled-components'
 import { useNavigate } from 'react-router-dom'
 
-const HomePage = () => {
+const HomePage = ({score}) => {
   const navigate = useNavigate()
 
   return (
@@ -11,7 +11,8 @@ const HomePage = () => {
           key={topic}
           onClick={() => navigate(`/quiz/${topic}`)}
         >
-          {topic}
+          {topic} : {score[topic]}
+          
         </TopicCard>
       ))}
     </HomeWrapper>
