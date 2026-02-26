@@ -60,7 +60,7 @@ const QuizBlock = ({score, setScore, onComplete, completedTopics }) => {
         
           {finished ? (
             <Completion>
-              <h2>You have completed the quiz!</h2>
+              <h2>You have completed the {topic} quiz!</h2>
               <p>
                 Score: {score[topic] || 0}/{questions.length}
               </p>
