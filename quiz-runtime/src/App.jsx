@@ -39,11 +39,16 @@ const completeTopic = (topic, status = true) => {
   return (
     <BrowserRouter>
       <Container>
-        <Sidebar completedTopics={completedTopics} />
 
         <Routes>
           <Route path="/" element={<HomePage score={scores} />} />
-          <Route path="/quiz/:topic" element={<QuizBlock score={scores} setScore={setScores} onComplete={completeTopic} completedTopics = {completedTopics}/>} />
+          <Route path="/quiz/:topic" element={
+            <>
+            <Sidebar completedTopics={completedTopics} />
+            <QuizBlock score={scores} setScore={setScores} onComplete={completeTopic} completedTopics = {completedTopics}/>
+            </>
+            
+            } />
         </Routes>
 
       </Container>
