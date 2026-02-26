@@ -162,5 +162,11 @@ const QuestionBlock = styled.div`
   margin-bottom: 28px;
 `
 
-
+const Completion = styled.div`
+  text-align: center;
+  margin: 50px 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: #16a34a; /* green */
+`;
 
