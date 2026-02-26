@@ -68,12 +68,15 @@ const QuizBlock = ({score, setScore, onComplete, completedTopics }) => {
               <TryAgain onClick={()=> {
                 setFinished(false)
                 setAnswers({})
+                
 
                 // reset score for this topic
                 setScore(prev => ({
                   ...prev,
                   [topic]: 0
                 }));
+
+                onComplete(topic, false) // mark Topic as not completed
                 }}>Try Again</TryAgain>
             </Completion>
           ) : (
