@@ -10,7 +10,8 @@ import questionsByTopic from '../data/questions'
 const QuizBlock = ({ setScore, onComplete }) => {
   const { topic } = useParams()
 
-  const [currentIndex, setCurrentIndex] = useState(0)
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [finished, setFinished] = useState(false);
   const [answers, setAnswers] = useState({})
 
   const questions = questionsByTopic[topic]
@@ -43,6 +44,7 @@ const QuizBlock = ({ setScore, onComplete }) => {
   if (currentIndex < questions.length - 1) {
     setCurrentIndex(prev => prev + 1);
   } else {
+    setFinished(true);
     // last question answered → mark topic complete
     onComplete(topic);  // calls App's completeTopic
     
@@ -54,7 +56,21 @@ const QuizBlock = ({ setScore, onComplete }) => {
       <LogoHeader />
 
       <QuizContent>
-        <QuestionBlock>
+        
+          {finished ? (
+            <Completion>
+              <h2>You have completed the quiz!</h2>
+              <p>
+                Score: {setScore[topic] || 0}/{questions.length}
+              </p>
+            </Completion>
+          ) : (
+
+            <>
+            
+            <QuestionBlock>
+
+          
           {currentQuestion.id}. {currentQuestion.question}
         </QuestionBlock>
 
@@ -86,6 +102,8 @@ const QuizBlock = ({ setScore, onComplete }) => {
           questions={questions}
           isAnswered={!!answers[currentQuestion.id]}
         />
+        </>
+        )}
       </QuizContent>
     </QuizArea>
   )
