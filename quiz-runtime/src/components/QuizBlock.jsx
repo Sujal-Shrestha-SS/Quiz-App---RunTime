@@ -6,6 +6,7 @@ import LogoHeader from './LogoHeader'
 import Options from './Options'
 import NavigateQuiz from './NavigateQuiz'
 import questionsByTopic from '../data/questions'
+import ScoreCircle from './ScoreCircle'
 
 const QuizBlock = ({score, setScore, onComplete, completedTopics }) => {
   const { topic } = useParams()
@@ -16,6 +17,9 @@ const QuizBlock = ({score, setScore, onComplete, completedTopics }) => {
 
   const questions = questionsByTopic[topic]
   const currentQuestion = questions[currentIndex]
+  const correct = score[topic] || 0
+  const total = questions.length
+  
   
 
   // 🔁 Reset when topic changes
@@ -61,9 +65,7 @@ const QuizBlock = ({score, setScore, onComplete, completedTopics }) => {
           {finished ? (
             <Completion>
               <h2>You have completed the {topic} quiz!</h2>
-              <p>
-                Score: {score[topic] || 0}/{questions.length}
-              </p>
+              <ScoreCircle score={correct} total={total} />
 
               <TryAgain onClick={()=> {
                 setFinished(false)
