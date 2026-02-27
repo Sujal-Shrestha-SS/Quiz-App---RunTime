@@ -69,13 +69,16 @@ const OptionsRow = styled.div`
   display: flex;
   justify-content: space-between;
   margin-bottom: 16px;
-  background-color: #11dccf;
+  font-size: 20px;
+  background-color: transparent;
 `
 
 
 const OptionsBlock = styled.div`
   width: 35%;
   padding: 14px 16px;
+  font-family: "Vend Sans", sans-serif;
+  
 
   border: 2px solid #e5e7eb;
   background-color: ${props => props.bgColor};
