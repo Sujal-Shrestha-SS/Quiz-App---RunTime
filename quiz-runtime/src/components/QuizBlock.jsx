@@ -193,6 +193,9 @@ const QuestionBlock = styled.div`
 
 const Completion = styled.div`
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   margin: 50px 0;
   font-size: 35px;
   line-height: 3;
