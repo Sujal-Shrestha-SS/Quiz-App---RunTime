@@ -27,7 +27,7 @@ export default NavigateQuiz
 
 const NavQuiz = styled.div`
   
-  background-color: orange;
+  background-color: transparent;
   max-width: 860px;
   width: 100%;
   /* padding: 24px 32px; */
@@ -45,7 +45,7 @@ const NavBtns = styled.button`
   font-size: 16px;
   font-weight: 600;
 
-  background-color: #3b82f6;   /* primary blue */
+  background-color: #d86b38;   /* primary blue */
   color: #ffffff;
 
   border: none;
