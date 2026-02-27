@@ -56,7 +56,7 @@ const QuizBlock = ({score, setScore, onComplete, completedTopics }) => {
     <QuizArea>
       <LogoHeader />
 
-      <QuizContent>
+      <QuizContent finished={finished}>
         
           {finished ? (
             <Completion>
@@ -131,9 +131,11 @@ export default QuizBlock
 const QuizArea = styled.div`
   flex: 1;
   margin: 24px;
-  background-color: #dadada;
+
+  background: linear-gradient(135deg, #3932c2, #2563eb);
+
   border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 
   display: flex;
   flex-direction: column;
@@ -143,36 +145,46 @@ const QuizArea = styled.div`
 `
 
 const QuizContent = styled.div`
-  background-color: #ffffff;
+  background: ${({ finished }) =>
+    finished
+      ? "white"   /* white when completed */
+      : "rgba(15,224,243,0.7)"}; /* cyan during quiz */
+
   max-width: 900px;
   width: 100%;
+
   padding: 32px 40px;
   margin: 24px;
 
-  border-radius: 14px;
+  border-radius: 16px;
+
   border: 1px solid #e2e8f0;
 
   display: flex;
   flex-direction: column;
   align-items: center;
-`
 
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+`
 
 const QuestionBlock = styled.div`
   width: 100%;
   padding: 28px 32px;
 
-  font-size: 22px;
+  font-size: 40px;
+  font-family: 'Bebas Neue';
   font-weight: 600;
   line-height: 1.5;
 
-  background-color: #dadada;
-  color: #0f172a;
+  background: linear-gradient(135deg,#eef2ff,#e0e7ff);
+
+  color: #1e293b;
 
   text-align: center;
 
   border-radius: 12px;
-  border: 1px solid #e2e8f0;
+
+  border: 1px solid #c7d2fe;
 
   margin-bottom: 28px;
 `
@@ -180,9 +192,12 @@ const QuestionBlock = styled.div`
 const Completion = styled.div`
   text-align: center;
   margin: 50px 0;
-  font-size: 24px;
+  font-size: 35px;
+  line-height: 3;
   font-weight: 600;
+  font-size: 30px;
   color: #16a34a; /* green */
+  
 `;
 
 const TryAgain = styled.button`
@@ -191,6 +206,7 @@ const TryAgain = styled.button`
   padding: 12px 24px;
   font-size: 16px;
   font-weight: 600;
+  margin-top: 50px;
   border: none;
   border-radius: 8px;
   cursor: pointer;
