@@ -1,12 +1,15 @@
 import styled from "styled-components";
 import { useNavigate } from "react-router-dom";
+import logo from '/images/applogo.png'
 
 const HomePage = () => {
   const navigate = useNavigate();
 
   return (
     <HomeWrapper>
+      
       <Card>
+        <Logo src={logo} alt = "App Logo" />
         <Title>RunTime – WebQuiz App</Title>
 
         <Subtitle>Learn • Test • Improve</Subtitle>
@@ -16,11 +19,11 @@ const HomePage = () => {
 
           <li>The quiz currently includes topics: HTML, CSS, JavaScript, and React.</li>
 
-          <li>Users must complete the HTML quiz first before unlocking CSS.</li>
+          <li>Users unlock topics sequentially: HTML first, then CSS, followed by JavaScript, and finally React, based on quiz completion.</li>
 
-          <li>After finishing CSS, the JavaScript quiz becomes available.</li>
+          <li>Each quiz question has a countdown timer. Users must answer before the timer runs out.</li>
 
-          <li>Once JavaScript is completed, the React quiz will unlock.</li>
+          <li>If the timer expires, the correct answer will be shown, but it will **not** count toward the user's score.</li>
 
           <li>Your scores are recorded for each topic.</li>
 
@@ -36,6 +39,15 @@ const HomePage = () => {
 
 export default HomePage;
 
+
+const Logo = styled.img`
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 20%;
+  
+  object-fit: contain;
+`
 
 const HomeWrapper = styled.div`
   flex: 1;
@@ -53,6 +65,7 @@ const Card = styled.div`
   background: white;
   border-radius: 20px;
   padding: 45px 55px;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
