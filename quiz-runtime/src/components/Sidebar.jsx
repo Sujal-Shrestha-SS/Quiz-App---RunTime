@@ -3,6 +3,10 @@ import styled from 'styled-components'
 import { useNavigate, useLocation } from 'react-router-dom'
 
 import logo from '/images/applogo.png'
+import htmlLogo from '/images/html.png'
+import cssLogo from '/images/css.png'
+import jsLogo from '/images/js.png'
+import reactLogo from '/images/react.png'
 
 const Sidebar = ({completedTopics}) => {
   const navigate = useNavigate()
@@ -42,6 +46,8 @@ const Sidebar = ({completedTopics}) => {
           onClick={() => handleNavigate('HTML')}
         >
           HTML
+          <img src={htmlLogo} alt="HTML Logo"/>
+
         </NavItem>
 
         <Divider />
@@ -52,6 +58,7 @@ const Sidebar = ({completedTopics}) => {
           disabled={isLocked('CSS')}
         >
           CSS
+          <img src={cssLogo} alt="CSS Logo"/>
         </NavItem>
 
         <Divider />
@@ -62,6 +69,7 @@ const Sidebar = ({completedTopics}) => {
           disabled={isLocked('JS')}
         >
           JavaScript
+          <img src={jsLogo} alt="JS Logo"/>
         </NavItem>
 
         <Divider />
@@ -72,6 +80,7 @@ const Sidebar = ({completedTopics}) => {
           disabled={isLocked('React')}
         >
           React
+         <img src={reactLogo} alt="React Logo" style={{ width: "15%" }} />
         </NavItem>
       </NavSection>
 
@@ -119,6 +128,8 @@ const NavItem = styled.button`
   margin-top: 20px;
   border-radius: 10px;
   border: none;
+  display: flex;
+  justify-content: space-between;
   font-size: 15px;
   font-weight: 500;
   text-align: left;
@@ -136,13 +147,18 @@ const NavItem = styled.button`
       active ? '#2563EB' : disabled ? '#334155' : '#1e293b'};
     color: ${({ disabled }) => (disabled ? '#94a3b8' : '#ffffff')};
   }
+
+  img{
+    width: 10%;
+  }
 `;
 
 const HomeBtn = styled(NavItem)`
   background-color: #22c55e;
   color: #ffffff;
   font-weight: 600;
-  text-align: center;
+  justify-content: center;
+  
 
   &:hover {
     background-color: #16a34a;
