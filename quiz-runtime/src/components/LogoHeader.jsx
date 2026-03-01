@@ -1,34 +1,33 @@
 import React, { useEffect, useState } from 'react'
 import styled from 'styled-components'
 
-const LogoHeader = ({ onTimeUp, isFrozen, resetTrigger }) => {
+const LogoHeader = ({ onTimeUp, isFrozen, resetTrigger, finished }) => {
 
   const [timeLeft, setTimeLeft] = useState(10)
 
   // Reset timer when question changes
   useEffect(() => {
-    setTimeLeft(10)
-  }, [resetTrigger])
+    if (!finished) setTimeLeft(10)
+  }, [resetTrigger, finished])
 
   useEffect(() => {
-    // Stop timer if frozen or time already 0
+    if (finished) return          // stop timer if quiz finished
     if (isFrozen || timeLeft <= 0) return
 
     const timer = setTimeout(() => {
       setTimeLeft(prev => prev - 1)
     }, 1000)
 
-    // Call onTimeUp when next tick reaches 0
     if (timeLeft === 1) {
       setTimeout(onTimeUp, 1000)
     }
 
     return () => clearTimeout(timer)
-  }, [timeLeft, isFrozen, onTimeUp])
+  }, [timeLeft, isFrozen, onTimeUp, finished])
 
   return (
     <Header>
-      {timeLeft}s
+      {finished ? "RunTime" : `${timeLeft}s`}
     </Header>
   )
 }
