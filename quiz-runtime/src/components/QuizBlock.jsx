@@ -60,7 +60,7 @@ const QuizBlock = ({score, setScore, onComplete, completedTopics }) => {
     <QuizArea>
       <LogoHeader />
 
-      <QuizContent finished={finished}>
+      <QuizContent finished={finished} topic ={topic}>
         
           {finished ? (
             <Completion>
