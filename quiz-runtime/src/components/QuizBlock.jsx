@@ -8,6 +8,12 @@ import NavigateQuiz from './NavigateQuiz'
 import questionsByTopic from '../data/questions'
 import ScoreCircle from './ScoreCircle'
 
+
+import htmlLogo from '/images/html.png'
+import cssLogo from '/images/css.png'
+import jsLogo from '/images/js.png'
+import reactLogo from '/images/react.png'
+
 const QuizBlock = ({score, setScore, onComplete, completedTopics }) => {
   const { topic } = useParams()
 
@@ -147,10 +153,13 @@ const QuizArea = styled.div`
 `
 
 const QuizContent = styled.div`
+  position: relative;
+  overflow: hidden;
+
   background: ${({ finished }) =>
     finished
-      ? "white"   /* white when completed */
-      : "rgba(15,224,243,0.7)"}; /* cyan during quiz */
+      ? "white"
+      : "rgba(15,224,243,0.7)"};
 
   max-width: 900px;
   width: 100%;
@@ -159,7 +168,6 @@ const QuizContent = styled.div`
   margin: 24px;
 
   border-radius: 16px;
-
   border: 1px solid #e2e8f0;
 
   display: flex;
@@ -167,8 +175,45 @@ const QuizContent = styled.div`
   align-items: center;
 
   box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-`
 
+  /* background image layer */
+  &::before {
+    content: "";
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 80%;
+    height: 80%;
+
+    opacity: 0.5;
+
+    background-image: ${({ topic }) => {
+      switch(topic){
+        case "HTML": return `url(${htmlLogo})`
+        case "CSS": return `url(${cssLogo})`
+        case "JS": return `url(${jsLogo})`
+        case "React": return `url(${reactLogo})`
+        default: return "none"
+      }
+    }};
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    pointer-events: none;
+  }
+
+  /* ensure content stays above the logo */
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+`
 const QuestionBlock = styled.div`
   width: 100%;
   padding: 28px 32px;
