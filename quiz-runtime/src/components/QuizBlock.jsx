@@ -78,6 +78,7 @@ const QuizBlock = ({ score, setScore, onComplete, completedTopics }) => {
         onTimeUp={handleTimeUp}
         isFrozen={!!answers[currentQuestion.id] || timeExpired}
         resetTrigger={currentIndex}
+        finished = {finished}
       />
 
       <QuizContent finished={finished} topic={topic}>
