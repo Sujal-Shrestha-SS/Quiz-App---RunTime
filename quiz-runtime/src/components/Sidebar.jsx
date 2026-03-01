@@ -2,6 +2,8 @@ import React from 'react'
 import styled from 'styled-components'
 import { useNavigate, useLocation } from 'react-router-dom'
 
+import logo from '/images/applogo.png'
+
 const Sidebar = ({completedTopics}) => {
   const navigate = useNavigate()
   const location = useLocation()
@@ -72,6 +74,10 @@ const Sidebar = ({completedTopics}) => {
           React
         </NavItem>
       </NavSection>
+
+      <SidebarLogo>
+          <img src={logo} alt="App Logo" />
+      </SidebarLogo>
     </SideMenu>
   )
 }
@@ -146,3 +152,19 @@ const Divider = styled.hr`
   border-top: 1px solid #334155;
   margin: 4px 0;
 `
+
+
+const SidebarLogo = styled.div`
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+ 
+  
+
+  img {
+    width: 120%;
+    
+    
+  }
+`;
