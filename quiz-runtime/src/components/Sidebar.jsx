@@ -116,6 +116,7 @@ const NavSection = styled.div`
 
 const NavItem = styled.button`
   padding: 14px 16px;
+  margin-top: 20px;
   border-radius: 10px;
   border: none;
   font-size: 15px;
@@ -141,6 +142,7 @@ const HomeBtn = styled(NavItem)`
   background-color: #22c55e;
   color: #ffffff;
   font-weight: 600;
+  text-align: center;
 
   &:hover {
     background-color: #16a34a;
@@ -163,7 +165,7 @@ const SidebarLogo = styled.div`
   
 
   img {
-    width: 120%;
+    width: 70%;
     
     
   }
