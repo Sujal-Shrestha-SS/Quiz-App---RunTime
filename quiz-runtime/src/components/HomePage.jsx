@@ -42,9 +42,9 @@ export default HomePage;
 
 const Logo = styled.img`
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 20%;
+  top: 20px;
+  right: 20px;
+  width: 10%;
   
   object-fit: contain;
 `
@@ -54,6 +54,7 @@ const HomeWrapper = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
+  /* height: calc(100vh - 300px); */
   height: calc(100vh - 80px);
   background: linear-gradient(135deg, #667eea, #764ba2);
   padding: 40px;
@@ -62,6 +63,7 @@ const HomeWrapper = styled.div`
 
 const Card = styled.div`
   width: 720px;
+  max-height: 100%;;
   background: white;
   border-radius: 20px;
   padding: 45px 55px;
@@ -74,7 +76,7 @@ const Card = styled.div`
 
 const Title = styled.h1`
   text-align: center;
-  font-size: 42px;
+  font-size: 30px;
   color: #4c51bf;
   margin-bottom: 8px;
   font-weight: 700;
@@ -89,7 +91,7 @@ const Subtitle = styled.p`
 `;
 
 const Docs = styled.ul`
-  font-size: 17px;
+  font-size: 15px;
   line-height: 1.9;
   color: #374151;
   padding-left: 22px;

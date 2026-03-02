@@ -77,7 +77,8 @@ export default Options
 const OptionsRow = styled.div`
   max-width: 800px;
   width: 100%;
-  padding: 24px 32px;
+  /* padding: 24px 32px; */
+  padding: 10px 10px;
 
   display: flex;
   justify-content: space-between;

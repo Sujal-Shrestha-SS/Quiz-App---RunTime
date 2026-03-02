@@ -124,8 +124,8 @@ const NavSection = styled.div`
 `
 
 const NavItem = styled.button`
-  padding: 14px 16px;
-  margin-top: 20px;
+  padding: 12px 12px;
+  margin-top: 5px;
   border-radius: 10px;
   border: none;
   display: flex;
@@ -181,7 +181,7 @@ const SidebarLogo = styled.div`
   
 
   img {
-    width: 70%;
+    width: 40%;
     
     
   }

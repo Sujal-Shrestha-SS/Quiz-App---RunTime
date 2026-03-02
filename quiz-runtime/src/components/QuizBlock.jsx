@@ -179,18 +179,18 @@ const QuizArea = styled.div`
 
 const QuizContent = styled.div`
   position: relative;
-  overflow: hidden;
+  /* overflow: hidden; */
 
   background: ${({ finished }) =>
     finished
       ? "white"
       : "rgba(15,224,243,0.7)"};
 
-  max-width: 900px;
+  max-width: 800px;
   width: 100%;
 
   padding: 32px 40px;
-  margin: 24px;
+  margin: 20px;
 
   border-radius: 16px;
   border: 1px solid #e2e8f0;
@@ -241,9 +241,10 @@ const QuizContent = styled.div`
 
 const QuestionBlock = styled.div`
   width: 100%;
-  padding: 28px 32px;
+  /* padding: 28px 32px; */
+  padding: 10px 12px;
 
-  font-size: 40px;
+  font-size: 35px;
   font-family: 'Bebas Neue';
   font-weight: 600;
   line-height: 1.5;
@@ -268,7 +269,7 @@ const Completion = styled.div`
   flex-direction: column;
   align-items: center;
 
-  margin: 50px 0;
+  margin: 10px 0;
 
   font-weight: 600;
   font-size: 30px;
@@ -288,7 +289,7 @@ const TryAgain = styled.button`
   font-size: 16px;
   font-weight: 600;
 
-  margin-top: 50px;
+  margin-top: 30px;
 
   border: none;
   border-radius: 8px;
