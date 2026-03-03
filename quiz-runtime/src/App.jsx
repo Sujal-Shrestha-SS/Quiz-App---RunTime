@@ -41,7 +41,7 @@ const completeTopic = (topic, status = true) => {
       <Container>
 
         <Routes>
-          <Route path="/" element={<HomePage score={scores} />} />
+          <Route path="/" element={<HomePage />} />
           <Route path="/quiz/:topic" element={
             <>
             <Sidebar completedTopics={completedTopics} />
