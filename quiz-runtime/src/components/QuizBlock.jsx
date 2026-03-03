@@ -17,13 +17,13 @@ const QuizBlock = ({ score, setScore, onComplete, completedTopics }) => {
 
   const { topic } = useParams()
 
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const [finished, setFinished] = useState(completedTopics[topic] || false)
-  const [answers, setAnswers] = useState({})
-  const [timeExpired, setTimeExpired] = useState(false)
+  const [currentIndex, setCurrentIndex] = useState(0) //Indicates which question is currently being displayed
+  const [finished, setFinished] = useState(completedTopics[topic] || false) //Indicates whether the quiz has been completed. Initialized based on whether the topic is marked as completed in props
+  const [answers, setAnswers] = useState({}) //Indicates the user's selected answers. It's an object where keys are question IDs and values are the selected options.
+  const [timeExpired, setTimeExpired] = useState(false) 
 
-  const questions = questionsByTopic[topic]
-  const currentQuestion = questions[currentIndex]
+  const questions = questionsByTopic[topic] //Access to array of questions for current topic
+  const currentQuestion = questions[currentIndex] //Access to individual question object for current index
 
   const correct = score[topic] || 0
   const total = questions.length
@@ -119,12 +119,12 @@ const QuizBlock = ({ score, setScore, onComplete, completedTopics }) => {
 
             <Options
               options={currentQuestion.options}
-              correctAns={currentQuestion.answer}
-              selectedOption={answers[currentQuestion.id]}
+              correctAns={currentQuestion.answer} //Passing the correct answer for the current question to the Options component.
+              selectedOption={answers[currentQuestion.id]} //Chooses the id of the selected answer.
               timeExpired={timeExpired}
               setSelectedOption={(option, isCorrect) => {
 
-                setAnswers(prev => ({
+                setAnswers(prev => ({  //Necessary to use spread operator to prevent overwriting previous answers. Each answer is stored with the question ID as the key.
                   ...prev,
                   [currentQuestion.id]: option
                 }))
