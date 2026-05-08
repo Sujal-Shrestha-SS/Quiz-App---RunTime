@@ -1,14 +1,21 @@
 import React from 'react'
 import styled from 'styled-components'
 
+// The Options component renders a 2x2 grid of answer choices for a question.
+// It receives data and control callbacks from its parent and is responsible
+// for styling each choice based on whether it is selected, correct, or when
+// the timer has expired.
 const Options = ({
-  options,
-  correctAns,
-  selectedOption,
-  setSelectedOption,
-  timeExpired
+  options,          // array of answer strings (usually length 4)
+  correctAns,       // the correct answer string for the current question
+  selectedOption,   // the option the user has clicked, or null/undefined if none
+  setSelectedOption,// callback provided by parent to record the selection
+  timeExpired       // boolean flag indicating the timer has finished
 }) => {
 
+  // handleClick is invoked when an option is clicked. It guards against
+  // additional clicks once an answer has been chosen or the time is up,
+  // determines correctness, and notifies the parent.
   const handleClick = (option) => {
 
     // prevent clicking if already answered or time finished
@@ -19,6 +26,11 @@ const Options = ({
   }
 
 
+  // getBackgroundColor returns the appropriate background colour for a
+  // given option based on quiz state:
+  // * default white while unanswered and time remains
+  // * green for the correct answer (shown always after submission)
+  // * red for the wrong option that the user selected
   const getBackgroundColor = (option) => {
 
     // nothing selected and timer still running
@@ -30,10 +42,14 @@ const Options = ({
     // wrong selected option red
     if (option === selectedOption) return '#ef4444'
 
+    // other options stay white
     return 'white'
   }
 
 
+  // Render two rows of options. We split the options array so it displays
+  // in a 2x2 layout. Each <OptionsBlock> passes props for colour, click
+  // handling, and disabling interaction once an answer is locked in.
   return (
     <>
       <OptionsRow>
@@ -74,10 +90,13 @@ export default Options
 
 
 
+// Styled-components for layout and styling. They are defined after the
+// component to keep visual separation between logic and presentation.
 const OptionsRow = styled.div`
   max-width: 800px;
   width: 100%;
-  padding: 24px 32px;
+  /* padding: 24px 32px; */
+  padding: 10px 10px;
 
   display: flex;
   justify-content: space-between;

@@ -17,13 +17,13 @@ const QuizBlock = ({ score, setScore, onComplete, completedTopics }) => {
 
   const { topic } = useParams()
 
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const [finished, setFinished] = useState(completedTopics[topic] || false)
-  const [answers, setAnswers] = useState({})
-  const [timeExpired, setTimeExpired] = useState(false)
+  const [currentIndex, setCurrentIndex] = useState(0) //Indicates which question is currently being displayed
+  const [finished, setFinished] = useState(completedTopics[topic] || false) //Indicates whether the quiz has been completed. Initialized based on whether the topic is marked as completed in props
+  const [answers, setAnswers] = useState({}) //Indicates the user's selected answers. It's an object where keys are question IDs and values are the selected options.
+  const [timeExpired, setTimeExpired] = useState(false) 
 
-  const questions = questionsByTopic[topic]
-  const currentQuestion = questions[currentIndex]
+  const questions = questionsByTopic[topic] //Access to array of questions for current topic
+  const currentQuestion = questions[currentIndex] //Access to individual question object for current index
 
   const correct = score[topic] || 0
   const total = questions.length
@@ -119,12 +119,12 @@ const QuizBlock = ({ score, setScore, onComplete, completedTopics }) => {
 
             <Options
               options={currentQuestion.options}
-              correctAns={currentQuestion.answer}
-              selectedOption={answers[currentQuestion.id]}
+              correctAns={currentQuestion.answer} //Passing the correct answer for the current question to the Options component.
+              selectedOption={answers[currentQuestion.id]} //Chooses the id of the selected answer.
               timeExpired={timeExpired}
               setSelectedOption={(option, isCorrect) => {
 
-                setAnswers(prev => ({
+                setAnswers(prev => ({  //Necessary to use spread operator to prevent overwriting previous answers. Each answer is stored with the question ID as the key.
                   ...prev,
                   [currentQuestion.id]: option
                 }))
@@ -179,18 +179,18 @@ const QuizArea = styled.div`
 
 const QuizContent = styled.div`
   position: relative;
-  overflow: hidden;
+  /* overflow: hidden; */
 
   background: ${({ finished }) =>
     finished
       ? "white"
       : "rgba(15,224,243,0.7)"};
 
-  max-width: 900px;
+  max-width: 800px;
   width: 100%;
 
   padding: 32px 40px;
-  margin: 24px;
+  margin: 20px;
 
   border-radius: 16px;
   border: 1px solid #e2e8f0;
@@ -241,9 +241,10 @@ const QuizContent = styled.div`
 
 const QuestionBlock = styled.div`
   width: 100%;
-  padding: 28px 32px;
+  /* padding: 28px 32px; */
+  padding: 10px 12px;
 
-  font-size: 40px;
+  font-size: 35px;
   font-family: 'Bebas Neue';
   font-weight: 600;
   line-height: 1.5;
@@ -268,7 +269,7 @@ const Completion = styled.div`
   flex-direction: column;
   align-items: center;
 
-  margin: 50px 0;
+  margin: 10px 0;
 
   font-weight: 600;
   font-size: 30px;
@@ -288,7 +289,7 @@ const TryAgain = styled.button`
   font-size: 16px;
   font-weight: 600;
 
-  margin-top: 50px;
+  margin-top: 30px;
 
   border: none;
   border-radius: 8px;
