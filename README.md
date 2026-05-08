@@ -8,14 +8,14 @@ A web-based quiz application built with **React + Vite** that tests your knowled
 
 ## Features
 
-- **Four quiz topics** – HTML, CSS, JavaScript, and React
-- **Sequential topic unlocking** – complete HTML to unlock CSS, CSS to unlock JS, and so on
-- **10-second countdown timer** per question — answer before time runs out
-- **Timer expiry behaviour** — when time expires the correct answer is revealed, but it does not count toward your score
-- **Score tracking** — your score for each topic is displayed on a completion screen after the last question
-- **Try Again** — reset and retake any completed quiz at any time
-- **Sidebar navigation** — visual indicator of locked / active / completed topics
-- **Deployed on Netlify** — the `dist/` folder is production-ready with a `netlify.toml` config included
+- **Four quiz topics** - HTML, CSS, JavaScript, and React
+- **Sequential topic unlocking** - complete HTML to unlock CSS, CSS to unlock JS, and so on
+- **10-second countdown timer** per question - answer before time runs out
+- **Timer expiry behaviour** - when time expires the correct answer is revealed, but it does not count toward your score
+- **Score tracking** - your score for each topic is displayed on a completion screen after the last question
+- **Try Again** - reset and retake any completed quiz at any time
+- **Sidebar navigation** - visual indicator of locked / active / completed topics
+- **Deployed on Netlify** - the `dist/` folder is production-ready with a `netlify.toml` config included
 
 ---
 
@@ -23,10 +23,10 @@ A web-based quiz application built with **React + Vite** that tests your knowled
 
 | Technology | Purpose |
 |---|---|
-| React 19 | UI framework |
-| React Router DOM v7 | Client-side routing (`/quiz/:topic`) |
-| Styled Components v6 | Component-scoped CSS-in-JS styling |
-| Vite 7 | Build tool and dev server |
+| React | UI framework |
+| React Router DOM  | Client-side routing (`/quiz/:topic`) |
+| Styled Components  | Component-scoped CSS-in-JS styling |
+| Vite | Build tool and dev server |
 | ESLint | Linting |
 
 ---
@@ -74,7 +74,7 @@ quiz-runtime/
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/quiz-app-runtime.git
+git clone https://github.com/Sujal-Shrestha-SS/Quiz-App---RunTime.git
 cd quiz-app-runtime/quiz-runtime
 
 # Install dependencies
@@ -107,7 +107,7 @@ npm run preview
 
 ## How to Play
 
-1. Open the app — you land on the **Home** page with a brief guide.
+1. Open the app - you land on the **Home** page with a brief guide.
 2. Click **Go To Quiz** to start with **HTML** (always unlocked).
 3. Read each question. You have **10 seconds** to select an answer.
    - If you answer in time: the correct/incorrect answer is highlighted.
