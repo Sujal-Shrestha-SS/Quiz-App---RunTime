@@ -149,6 +149,3 @@ To add a new topic, create a new questions file, import it in `src/data/question
 
 ---
 
-## License
-
-This project is open source. Feel free to fork, modify, and build on it.
